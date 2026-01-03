@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Резюме — Ярослав Воронцов</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --accent:#4da9ff;
+  --accent-alt:#6ce6c3;
+  --bg:#f7f9fc;
+  --text:#1a1a1a;
+  --muted:#5a6a7b;
+  --card:#ffffff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html, body {
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+body {
+  font-family:"Inter",sans-serif;
+  background:radial-gradient(circle at 50% 50%, #f3f7fc, #e9f3ff);
+  color:var(--text);
+  overflow-x:hidden;
+  opacity:0;
+  transition:opacity 0.8s ease;
+  perspective:1000px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+body.loaded{opacity:1;}
+
+#parallax-bg {
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#e2f2ff,#ffffff);
+  z-index:-1;
+  transition:transform .1s ease-out;
+}
+
+#preloader {
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#e7f2ff,#f7f9fc 90%);
+  z-index:999;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#preloader.hidden{opacity:0;visibility:hidden;}
+.loader-logo{
+  font-size:48px;
+  font-weight:700;
+  color:var(--accent);
+  animation:glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from{opacity:.8;transform:scale(1);}
+  to{opacity:1;transform:scale(1.05);}
+}
+
+.wrapper {
+  max-width:980px;
+  width:100%;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:0 10px 40px rgba(0,0,0,0.05);
+  display:flex;
+  overflow:hidden;
+  transform-style:preserve-3d;
+}
+
+.sidebar {
+  flex:1 1 270px;
+  background:linear-gradient(160deg,#f2f7ff,#eaf9f5);
+  padding:30px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:fadeUp .8s forwards;
+  opacity:0;
+}
+
+.sidebar h1{font-size:20px;margin-bottom:4px;text-align:center;}
+.sidebar h2{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:20px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.contact-list{list-style:none;width:100%;margin-bottom:25px;}
+.contact-list li{
+  display:flex;
+  align-items:center;
+  font-size:14px;
+  color:var(--muted);
+  margin:10px 0;
+}
+.contact-list i{
+  width:22px;
+  color:var(--accent);
+  margin-right:8px;
+}
+
+.skills h3,
+.interests h3,
+.main h3{
+  font-size:14px;
+  text-transform:uppercase;
+  color:var(--accent);
+  letter-spacing:1px;
+  margin:25px 0 12px;
+}
+
+.skills-grid,
+.interests-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.skill-tag{
+  background:linear-gradient(135deg,var(--accent),var(--accent-alt));
+  color:#fff;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.interest-tag{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:#fff;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+
+.main{
+  flex:2 1 520px;
+  padding:40px 50px;
+  animation:fadeUp .8s forwards;
+  opacity:0;
+}
+
+p, li{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+ul{padding-left:18px;margin-top:8px;}
+
+.btn{
+  background:var(--accent);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  margin-top:20px;
+}
+.btn:hover{background:var(--accent-alt);}
+
+.thanks-block{
+  margin-top:25px;
+  padding:15px;
+  background:linear-gradient(135deg,rgba(77,169,255,.05),rgba(108,230,195,.05));
+  border-left:3px solid var(--accent);
+  border-radius:8px;
+  text-align:center;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.modal.active{opacity:1;visibility:visible;}
+.modal-content{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  width:300px;
+  text-align:center;
+  position:relative;
+}
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<div id="parallax-bg"></div>
+<div id="preloader"><div class="loader-logo">YV</div></div>
+
+<div class="wrapper">
+  <aside class="sidebar">
+    <h1>Ярослав Воронцов</h1>
+    <h2>Project Manager (Junior)</h2>
+
+    <ul class="contact-list">
+      <li><i class="fa-solid fa-location-dot"></i>Минск</li>
+      <li><i class="fa-solid fa-cake-candles"></i>17.08.2005</li>
+    </ul>
+
+    <div class="skills">
+      <h3>Навыки</h3>
+      <div class="skills-grid">
+        <div class="skill-tag">Project Management (basic)</div>
+        <div class="skill-tag">Agile / Scrum</div>
+        <div class="skill-tag">Jira</div>
+        <div class="skill-tag">User Stories</div>
+        <div class="skill-tag">Task decomposition</div>
+        <div class="skill-tag">Prioritization</div>
+        <div class="skill-tag">Team communication</div>
+        <div class="skill-tag">Documentation</div>
+        <div class="skill-tag">BPMN</div>
+        <div class="skill-tag">Figma</div>
+      </div>
+    </div>
+
+    <div class="interests">
+      <h3>Интересы</h3>
+      <div class="interests-grid">
+        <div class="interest-tag"><i class="fa-solid fa-dumbbell"></i>Спорт</div>
+        <div class="interest-tag"><i class="fa-solid fa-table-tennis-paddle-ball"></i>Теннис</div>
+        <div class="interest-tag"><i class="fa-solid fa-guitar"></i>Гитара</div>
+        <div class="interest-tag"><i class="fa-solid fa-music"></i>Музыка</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h3>О себе</h3>
+    <p>
+      Начинающий project manager с техническим образованием.
+      Получил базовый опыт планирования, постановки задач и командного взаимодействия
+      в учебных проектах и студенческой деятельности.
+      Заинтересован в развитии в управлении IT-проектами.
+    </p>
+
+    <h3>Образование</h3>
+    <p><b>Инженер-программист</b><br>Белорусский государственный университет, окончание 2027</p>
+
+    <h3>Проекты и практика</h3>
+    <ul>
+      <li>
+        <b>StudyFlow (учебный проект)</b> —
+        участие в планировании проекта, формировании User Stories и требований,
+        декомпозиции задач, работе с BPMN (AS-IS / TO-BE),
+        отслеживание выполнения задач в Jira.
+      </li>
+      <li>
+        <b>Студенческий союз БГУ РФИКТ</b> —
+        организация и координация работы студенческих направлений,
+        распределение задач, контроль сроков,
+        взаимодействие с участниками команд.
+      </li>
+    </ul>
+
+    <button class="btn" id="contactBtn">
+      <i class="fa-solid fa-paper-plane"></i> Связаться
+    </button>
+
+    <div class="thanks-block">
+      <p>Спасибо за просмотр! Буду рад пообщаться на собеседовании.</p>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="contactModal">
+  <div class="modal-content">
+    <button class="close" id="closeModal">&times;</button>
+    <p><i class="fa-solid fa-envelope"></i> login12311@tut.by</p>
+    <p><i class="fa-brands fa-telegram"></i> @olqass</p>
+    <p><i class="fa-solid fa-phone"></i> +375 29 335 88 15</p>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.body.classList.add('loaded');
+    document.getElementById('preloader').classList.add('hidden');
+  },400);
+});
+
+const modal=document.getElementById('contactModal');
+document.getElementById('contactBtn').onclick=()=>modal.classList.add('active');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('active');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('active');};
+</script>
+</body>
+</html>
